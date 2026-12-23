@@ -568,8 +568,7 @@
 
     <!-- Application Logic with Firebase Firestore -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -654,9 +653,6 @@
                         appId: "1:682703308921:web:34f299c2ecd68763ae6ca8",
                         measurementId: "G-DY50YF5ZXM"
                     };
-                    const firebaseConfig = typeof __firebase_config === 'string'
-                        ? JSON.parse(__firebase_config)
-                        : __firebase_config;
 
                     const app = initializeApp(firebaseConfig);
                     auth = getAuth(app);
@@ -934,6 +930,8 @@
                     totalTarget === 0
                         ? 'Target belum diatur'
                         : remaining === 0 ? '🎉 Target Tercapai!' : `Sisa: ${formatRupiah(remaining)}`;
+                document.getElementById('stat-remaining').textContent = formatRupiah(remaining);
+                document.getElementById('stat-income').textContent = formatRupiah(monthIncome);
                 document.getElementById('stat-expense').textContent = formatRupiah(monthExpense);
                 document.getElementById('stat-saving-month').textContent = formatRupiah(monthSaving);
                 document.getElementById('stat-month-label-1').textContent = curMonthLabel;
