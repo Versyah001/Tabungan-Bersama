@@ -568,7 +568,8 @@
 
     <!-- Application Logic with Firebase Firestore -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -652,7 +653,7 @@
                       messagingSenderId: "682703308921",
                       appId: "1:682703308921:web:50efaf4218a8abbfae6ca8",
                       measurementId: "G-5WKH0QQHX0"
-                };
+                    };
                     const firebaseConfig = typeof __firebase_config === 'string'
                         ? JSON.parse(__firebase_config)
                         : __firebase_config;
